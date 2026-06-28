@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: releasecheck-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: releasecheck-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: "true"
+      - key: FRONTEND_URL
+        sync: false
+
+databases:
+  - name: releasecheck-db
+    plan: free
+    databaseName: releasecheck
+    user: releasecheck
